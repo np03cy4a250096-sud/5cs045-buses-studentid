@@ -1,45 +1,71 @@
 <?php
-require __DIR__ .'/connect.php';
+require __DIR__ . '/connect.php';
+
+
+if($_SERVER['REQUEST_METHOD']==='POST'){
+  $bus_name=$_POST['bus_name'];
+  $seats=$_POST['seats'];
+  $city_id=$_POST['city_id'];
+    header('location:index.php');
+    exit;
 
 $stmt=$pdo->prepare(
-  "INSERT INTO exam_snacks(snackID, snacksName, price)
-  VALUES ('6', 'Potato', 5.00 )"
+    'SELECT bus_name, seats, city_name FROM exam_buses INNER JOIN exam_cities ON exam_buses.city_id = exam_cities.city_id'
 );
 
-$exam_snacks=$stmt->execute();
-$stmt->fetch();
+
+$stmt->execute();
+}
+
+$stmt=$pdo->prepare(
+    'SELECT bus_name, seats, city_name
+     FROM exam_buses
+     INNER JOIN exam_cities 
+    ON exam_buses.city_id = exam_cities.city_id'
+);
+
+echo (htmlspecialchars('bus_name'));
+echo(htmlspecialchars('seats'));
+echo(htmlspecialchars('city_name'));
 
 
-// $snacks= 'Pizza', 'Noodles', 'MOMO';
-// $where='';
-// $params='';
-// db2_bind_param(stmt, 1, snacks);
 
+$stmt=$pdo->prepare(
+'INSERT INTO exam_buses(bus_name, seats, city_id)
+VALUES (:bus_name, :seats, :city_id)'
+);
 ?>
 
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
-<body>
-<link rel="stylesheet" type="style.css">
 <head>
-<h1>Snacks</h1>
-<form action="/connect.php">
-  <label for="Pizza">Snacksname:</label><br>
-  <input type="text" id="Snacksname" name="Snacksname" value="Pizza"><br>
-  <label for="MOMO">Snacksname:</label><br>
-  <input type="text" id="Snacksname" name="Snacksname" value="MOMO"><br>
-  <label for="Price">SnacksPrice:</label><br>
-  <input type="decimal" id="SnacksPrice" name="Snacksname" value="0.01"><br><br>
-  <input type="submit" value="Snacksname">
-</form> 
-
-<div class="card"
-	$exam_snacks={Pizza, Noodles, MOMO};
-	foreach($exam_snacks as $card){
-		echo= htmlspecialchars $card br>;
-	}
-
-</div>
-</body>
+<title>Buses</title>
+<link rel="stylesheet" href="style.css">
 </head>
+<body>
+  <h1>Buses</h1>
+<form action="add.php" method="POST">
+  <label>Bus Name:</label><br>
+  <input type="radio" id="1" name="kathmandu">
+  <label for="kathmandu">Kathmandu</label><br>
+   <input type="radio" id="2" name="pokhara">
+  <label for="pokhara">Pokhara</label><br>
+  <input type="radio" id="3" name="chitwan">
+
+  <label for="chitwan">Chitwan</label><br>
+  <input type="radio" id="3" name="chitwan">
+  <label for="dharan">Dharan</label><br>
+
+      <input type="radio" id="5" name="butwal">
+  <label for="butwal">Butwal</label><br>
+
+
+    <label>Seats:</label>
+    <input type="number" name="seats" required><br>
+
+    <label>City ID:</label>
+    <input type="number" name="city_id" required><br>
+
+    <button type="submit">Submit</button>
+</body>
 </html>
